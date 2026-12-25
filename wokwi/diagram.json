@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "author": "Team Preserver — Home Security System",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 120, "left": 20, "attrs": {} },
+    { "type": "wokwi-hc-sr04", "id": "ultrasonic1", "top": -110, "left": 80, "attrs": { "distance": "45" } },
+    { "type": "wokwi-led", "id": "led1", "top": -40, "left": 330, "attrs": { "color": "red", "label": "Alert LED (Pin 13)" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 40, "left": 325, "rotate": 90, "attrs": { "value": "220" } },
+    { "type": "wokwi-buzzer", "id": "bz1", "top": -65, "left": 430, "attrs": { "volume": "0.5", "label": "Alarm Buzzer (Pin 7)" } }
+  ],
+  "connections": [
+    [ "ultrasonic1:VCC", "uno:5V", "red", [ "v20", "h-60", "v270", "h120" ] ],
+    [ "ultrasonic1:GND", "uno:GND.2", "black", [ "v30", "h-40", "v270", "h110" ] ],
+    [ "ultrasonic1:TRIG", "uno:8", "gold", [ "v50", "h45" ] ],
+    [ "ultrasonic1:ECHO", "uno:9", "white", [ "v40", "h15" ] ],
+    [ "uno:13", "r1:1", "red", [ "v-45", "h180" ] ],
+    [ "r1:2", "led1:A", "red", [ "v0" ] ],
+    [ "led1:C", "uno:GND.1", "black", [ "v65", "h-220" ] ],
+    [ "uno:7", "bz1:2", "orange", [ "v-60", "h275" ] ],
+    [ "bz1:1", "uno:GND.1", "black", [ "v95", "h-310" ] ]
+  ],
+  "dependencies": {}
+}
